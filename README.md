@@ -181,3 +181,14 @@ These come from captures of this tablet and are covered by `make test`:
   `$XDG_RUNTIME_DIR/bosto-driver.sock`.
 - To investigate anything else, run `bosto-driver --dump`. It prints each raw
   report, how it was decoded, and what was sent to the desktop.
+
+## License
+
+Copyright (C) 2026 Antoni Kucharski
+
+bosto-driver is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 2 of the License, or (at your option) any later
+version. See [LICENSE](LICENSE) for the full text.
+
+SPDX-License-Identifier: GPL-2.0-or-later
