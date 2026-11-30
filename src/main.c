@@ -24,8 +24,8 @@
 #include "tablet.h"
 #include "tracker.h"
 #include "vdev.h"
+#include "version.h"
 
-#define VERSION "1.0"
 
 enum session_end { END_UNPLUGGED, END_QUIT, END_FATAL };
 
@@ -319,7 +319,7 @@ int main(int argc, char **argv)
 			usage(stdout);
 			return 0;
 		case 'V':
-			printf("bosto-driver %s\n", VERSION);
+			printf("bosto-driver %s\n", BOSTO_VERSION);
 			return 0;
 		default:
 			usage(stderr);

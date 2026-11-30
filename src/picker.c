@@ -21,6 +21,7 @@
 
 #include "control.h"
 #include "display.h"
+#include "version.h"
 
 #define APP_ID           "io.github.bosto_driver.Display"
 #define DEFAULT_SHORTCUT "<Super><Alt>t"
@@ -803,6 +804,7 @@ static const GOptionEntry options[] = {
 	  "Add a GNOME keyboard shortcut that opens this window (default " DEFAULT_SHORTCUT ")",
 	  "KEYS" },
 	{ "remove-shortcut", 0, 0, G_OPTION_ARG_NONE, NULL, "Remove that shortcut", NULL },
+	{ "version", 'V', 0, G_OPTION_ARG_NONE, NULL, "Print the version", NULL },
 	{ NULL, 0, 0, 0, NULL, NULL, NULL },
 };
 
@@ -840,6 +842,17 @@ static int on_command_line(GApplication *gapp, GApplicationCommandLine *cl, gpoi
 	return 0;
 }
 
+/* Answered by the invoking process, without starting or contacting the app. */
+static int on_local_options(GApplication *gapp, GVariantDict *opts, gpointer data)
+{
+	(void)gapp, (void)data;
+	if (g_variant_dict_contains(opts, "version")) {
+		g_print("bosto-display %s\n", BOSTO_VERSION);
+		return 0;
+	}
+	return -1;
+}
+
 static void on_startup(GApplication *gapp, gpointer data)
 {
 	static const char css[] = ".bosto-heading { font-weight: bold; }\n"
@@ -874,6 +887,7 @@ int main(int argc, char **argv)
 		"Chooses which display the Bosto tablet's pen covers. Without options it opens\n"
 		"a window showing the displays; pick one, or all of them.");
 	g_application_add_main_option_entries(G_APPLICATION(app.gtk), options);
+	g_signal_connect(app.gtk, "handle-local-options", G_CALLBACK(on_local_options), NULL);
 	g_signal_connect(app.gtk, "startup", G_CALLBACK(on_startup), NULL);
 	g_signal_connect(app.gtk, "command-line", G_CALLBACK(on_command_line), NULL);
 	int status = g_application_run(G_APPLICATION(app.gtk), argc, argv);
