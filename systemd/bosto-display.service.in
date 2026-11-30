@@ -1,0 +1,12 @@
+[Unit]
+Description=Keeps the Bosto tablet on its chosen display when displays change
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=@BINDIR@/bosto-display --background
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

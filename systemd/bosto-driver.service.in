@@ -1,0 +1,12 @@
+[Unit]
+Description=Bosto/PING-IT T501 tablet driver (full drawing area)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=@BINDIR@/bosto-driver
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

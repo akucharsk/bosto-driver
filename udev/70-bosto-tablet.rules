@@ -1,0 +1,10 @@
+# Bosto / SZ PING-IT "[T501] Driver Inside Tablet" (USB 08f2:6811)
+#
+# Let the user logged in at the seat open the tablet's hidraw nodes, so
+# bosto-driver can run unprivileged in the desktop session.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="08f2", ATTRS{idProduct}=="6811", TAG+="uaccess"
+
+# bosto-driver also needs /dev/uinput. Most desktop distributions already give
+# the seat user access to it; check with `getfacl /dev/uinput`. If yours does
+# not, uncomment:
+#KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
